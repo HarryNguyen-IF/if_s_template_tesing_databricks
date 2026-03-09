@@ -1,0 +1,14 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "example_graph": "template_project/__init__.py:example_graph"
+  },
+  "env": ".env",
+  "python_version": "3.12",
+  "dockerfile_lines": [
+    "RUN PYTHONDONTWRITEBYTECODE=1 uv pip install --system --no-cache-dir --prerelease=allow azure-ai-projects"
+  ],
+  "image_distro": "wolfi"
+}
