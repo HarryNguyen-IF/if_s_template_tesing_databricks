@@ -1,0 +1,19 @@
+# =======================================================
+# GitHub Actions Workflow: Claude Code Assistant
+#
+# Purpose: AI-powered code review and assistance via @claude mentions
+#
+# =======================================================
+
+name: Claude Workflow
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    uses: insightfactory-ai/if_sre_github_actions/.github/workflows/if_s_claude_review.yml@main
+    secrets: inherit

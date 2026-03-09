@@ -1,0 +1,25 @@
+# =======================================================
+# GitHub Actions Workflow: Template Agent CI/CD
+#
+# Purpose: Build, test, publish python Agent
+#
+# =======================================================
+
+name: CI/CD Workflow
+
+on:
+  pull_request:
+    branches:
+      - "*"
+  push:
+    branches:
+      - release/*
+      - develop
+      - test
+      - main
+  workflow_dispatch:
+
+jobs:
+  workflow:
+    uses: insightfactory-ai/if_sre_github_actions/.github/workflows/if_s_template_langgraph_project.yml@main
+    secrets: inherit

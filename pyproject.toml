@@ -1,0 +1,272 @@
+[project]
+name = "if-s-template-langgraph-project"
+version = "0.1.0"
+description = "Template Repo for langgraph agents"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "databricks-sdk>=0.82.0",
+    "langchain>=1.2.7",
+    "langchain-azure-ai>=1.0.0",
+    "langgraph>=1.0.7",
+    "mlflow==3.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["template_project"]
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    # Type checking
+    "pyrefly>=0.50.1",
+    "types-requests>=2.31.0,<3.0.0",
+    "types-pyyaml>=6.0.12,<7.0.0",
+
+    # Code formatting and linting
+    "ruff>=0.14.0,<0.15.0",
+
+    # Security scanning
+    "bandit[toml]>=1.7.10,<2.0.0",
+
+    # Testing
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "pytest-xdist>=3.8.0",
+    "coverage>=7.9.1,<8.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+
+    # Commit standards
+    "commitizen>=3.13.0,<4.0.0",
+
+    # Pre-commit
+    "pre-commit>=4.5.1",
+
+    # Development server
+    "langgraph-cli[inmem]>=0.4.12",
+]
+
+# ============================================
+# Pyrefly Configuration
+# ============================================
+[tool.pyrefly]
+#### configuring what to type check and where to import from
+project-includes = ["template_project"]
+project-excludes = ["**/.[!/.]*", "**/tests"]
+search-path = ["template_project"]
+site-package-path = [".venv/lib/python3.12/site-packages"]
+permissive-ignores = true
+
+# ============================================
+# Ruff Configuration
+# ============================================
+
+[tool.ruff]
+# Same as Black default
+line-length = 88
+
+# Target Python 3.12+
+target-version = "py312"
+
+# Project source directory
+src = ["template_project"]
+
+# Exclude common directories
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pycache__",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "coverage",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+[tool.ruff.lint]
+# Comprehensive rule selection
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "D",      # pydocstyle (docstring linting)
+    "UP",     # pyupgrade
+    "SIM",    # flake8-simplify
+    "ASYNC",  # flake8-async (CRITICAL for LangGraph!)
+    "TC",     # flake8-type-checking (compatible with Pyrefly)
+    "PERF",   # Perflint
+    "RUF",    # Ruff-specific rules
+]
+
+# Ignore specific rules
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "D100",   # Missing docstring in public module (optional for __init__.py)
+    "D104",   # Missing docstring in public package (optional for __init__.py)
+    "RUF100", # unused noqa (disabled to allow SonarCloud-specific noqa codes)
+]
+
+# Allow autofix for all enabled rules
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+# Allow external noqa codes (for SonarCloud)
+external = ["S7497", "S7502", "S7503"]
+
+# Per-file ignores
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]         # Allow unused imports in __init__.py
+"tests/**/*.py" = ["ASYNC", "D"] # Relax async rules and docstring rules in tests
+
+# Docstring linting configuration (pydocstyle)
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# Import sorting configuration
+[tool.ruff.lint.isort]
+known-first-party = ["template_project"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+lines-after-imports = 2
+
+# Type checking configuration (compatible with Pyrefly)
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = [
+    "pydantic.BaseModel",
+    "pydantic.RootModel",
+    "langgraph.graph.state.StateGraph",
+]
+runtime-evaluated-decorators = [
+    "pydantic.validate_call",
+    "pydantic.dataclasses.dataclass",
+]
+
+[tool.ruff.format]
+# Use double quotes for strings (Black-compatible)
+quote-style = "double"
+
+# Indent with spaces, not tabs
+indent-style = "space"
+
+# Respect magic trailing commas
+skip-magic-trailing-comma = false
+
+# Auto-detect appropriate line ending
+line-ending = "auto"
+
+# Don't format code examples in docstrings
+docstring-code-format = false
+
+# ============================================
+# Coverage Configuration
+# ============================================
+[tool.coverage.run]
+data_file = "coverage/.coverage"
+source = ["template_project"]
+omit = [
+    "tests/*",
+    ".venv/*",
+    "**/__pycache__/*",
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "coverage/html"
+
+[tool.coverage.xml]
+output = "coverage/coverage.xml"
+
+[tool.coverage.json]
+output = "coverage/coverage.json"
+
+# ============================================
+# Bandit Security Scanner Configuration
+# ============================================
+
+[tool.bandit]
+# Target directories
+targets = ["template_project"]
+
+# Exclude test files and common non-security-critical paths
+exclude_dirs = [
+    "tests",
+    ".venv",
+    ".tox",
+    ".git",
+    "__pycache__",
+]
+
+# Skip specific tests (B101 = assert_used, common in tests)
+skips = []
+
+# Security issue severity levels to report
+severity = "medium"
+
+# Confidence levels to report
+confidence = "medium"
+
+# Format (options: txt, json, csv, xml)
+format = "txt"
+
+# Show verbose output
+verbose = true
+
+# ============================================
+# Commitizen Configuration
+# ============================================
+
+[tool.commitizen]
+# Use conventional commits
+name = "cz_conventional_commits"
+
+# Version management
+version = "0.1.0"
+version_files = [
+    "pyproject.toml:version",
+]
+
+# Commit message template
+tag_format = "v$version"
+
+# Changelog configuration
+update_changelog_on_bump = true
+changelog_file = "CHANGELOG.md"
+
+# Allowed commit types
+[tool.commitizen.customize]
+bump_pattern = "^(feat|fix|perf|refactor)"
+bump_map = { "feat" = "MINOR", "fix" = "PATCH", "perf" = "PATCH", "refactor" = "PATCH" }
