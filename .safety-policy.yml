@@ -1,0 +1,21 @@
+# Safety policy configuration
+# See https://docs.safetycli.com/safety-docs/policy-file
+
+# Security scanning configuration
+security:
+  # Ignore specific vulnerabilities (with justification)
+  ignore-vulnerabilities:
+    # Example format:
+    # 12345: "CVE-2024-12345 - false positive, not applicable to our usage"
+
+  # Continue on vulnerability error (don't fail on API errors)
+  continue-on-vulnerability-error: false
+
+  # Ignore vulnerabilities below certain CVSS severity
+  # ignore-cvss-severity-below: 4.0
+
+  # Ignore vulnerabilities with unknown CVSS severity
+  ignore-cvss-unknown-severity: false
+
+  # Ignore unpinned requirements (packages without version constraints)
+  ignore-unpinned-requirements: false

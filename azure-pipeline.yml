@@ -1,0 +1,29 @@
+resources:
+  repositories:
+    - repository: Pipelines
+      type: git
+      name: SRE/if_sre_pipelines
+      ref: main
+
+trigger:
+  batch: true
+  branches:
+    include:
+    - develop
+    - test
+    - release/*
+    - main
+
+pr:
+  branches:
+    include:
+      - '*'
+
+variables:
+  - group: azure-pipeline-variables
+  - name: pythonVersion
+    value: "3.12"
+
+name: $(Build.SourceBranchName).$(date:yyyyMMdd)$(rev:.r)
+stages:
+  - template: client-core/template-project/build/azure-pipeline.yml@Pipelines
